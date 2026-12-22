@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="tr"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<meta name="referrer" content="no-referrer">
+<meta name="apple-itunes-app" content="app-id=6783925898">
+<title>Kulüp daveti · Levalio</title>
+<link rel="icon" href="/levalio-mark.png"><link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta property="og:title" content="Levalio kulübüne davet edildin"><meta property="og:description" content="Birlikte su, adım ve öğün hedeflerinizi takip edin.">
+<meta property="og:image" content="https://levalio.app/og-landing.png"><meta property="og:site_name" content="Levalio">
+<style>
+:root{--ink:#111;--muted:#6B6F76;--line:#EBEBF0;--soft:#F5F5F7;--green:#2CC069;--deep:#0F4A35}
+*{box-sizing:border-box}html,body{margin:0}
+body{font-family:-apple-system,BlinkMacSystemFont,"SF Pro Text","Inter","Helvetica Neue",Arial,sans-serif;color:var(--ink);background:radial-gradient(1200px 600px at 50% -10%,#E6F7EE 0%,#fff 60%);min-height:100vh;display:flex;align-items:center;justify-content:center;padding:32px 20px;-webkit-font-smoothing:antialiased}
+.card{width:100%;max-width:400px;text-align:center}
+.mark{width:84px;height:84px;border-radius:22px;box-shadow:0 12px 32px -12px rgba(15,74,53,.35)}
+h1{font-size:28px;line-height:1.15;letter-spacing:-.02em;margin:22px 0 10px;font-weight:800}
+p{font-size:16px;line-height:1.5;color:var(--muted);margin:0 0 26px}
+.code{display:inline-block;font:700 22px/1 ui-monospace,"SF Mono",Menlo,monospace;letter-spacing:.18em;background:var(--soft);border-radius:14px;padding:14px 18px;margin:0 0 24px;color:var(--ink)}
+.btn{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;min-height:54px;border-radius:999px;font-size:17px;font-weight:700;text-decoration:none;margin:0 0 12px}
+.primary{background:var(--ink);color:#fff}.secondary{background:var(--soft);color:var(--ink)}
+.hint{font-size:13px;color:var(--muted);margin:14px 0 0}
+.err h1{font-size:24px}
+footer{margin-top:34px;font-size:12px;color:#9A9EA5}footer a{color:inherit}
+</style></head>
+<body><main class="card" id="app">
+<img class="mark" src="/apple-touch-icon.png" alt="Levalio">
+<noscript><h1>Levalio</h1><p><a href="https://apps.apple.com/app/id6783925898">App Store</a></p></noscript>
+</main>
+<script>
+(function(){
+  var KIND="club";
+  var tr=/^tr\b/i.test((navigator.languages&&navigator.languages[0])||navigator.language||"tr");
+  document.documentElement.lang=tr?"tr":"en";
+  var T=tr?{
+    clubTitle:"Kulübe davet edildin",clubBody:"Bir arkadaşın seni Levalio'daki kulübüne çağırıyor. Birlikte su, adım ve öğün hedeflerinizi takip edin.",
+    refTitle:"Levalio'ya davet edildin",refBody:"Bir arkadaşın seni Levalio'ya davet etti. Uygulamayı kurduktan sonra bu kodu kullanabilirsin:",
+    open:"Levalio'da aç",store:"App Store'dan indir",
+    hint:"Uygulamayı yeni kurduysan bu sayfaya geri dön ve “Levalio'da aç”a dokun.",
+    errTitle:"Bu davet linki eksik",errBody:"Link tam kopyalanmamış olabilir. Arkadaşından linki yeniden göndermesini iste.",
+    privacy:"Gizlilik",doc:"Levalio davet"
+  }:{
+    clubTitle:"You're invited to a club",clubBody:"A friend is inviting you to their club on Levalio. Track water, steps and meals together.",
+    refTitle:"You're invited to Levalio",refBody:"A friend invited you to Levalio. After installing the app you can use this code:",
+    open:"Open in Levalio",store:"Download on the App Store",
+    hint:"Just installed the app? Come back to this page and tap “Open in Levalio”.",
+    errTitle:"This invite link is incomplete",errBody:"The link may not have been copied in full. Ask your friend to send it again.",
+    privacy:"Privacy",doc:"Levalio invite"
+  };
+  var q=new URLSearchParams(location.search), deep=null, code=null;
+  if(KIND==="club"){var t=q.get("token")||"";if(/^[A-Za-z0-9_-]{16,64}$/.test(t))deep="calio://club/join?token="+encodeURIComponent(t);}
+  else{var c=(q.get("code")||"").trim().toUpperCase();if(/^[A-Z0-9]{8}$/.test(c)){code=c;deep="calio://referral?code="+encodeURIComponent(c);}}
+  var app=document.getElementById("app"),h="";
+  function esc(s){return String(s).replace(/[&<>"']/g,function(m){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[m];});}
+  if(!deep){app.className="card err";h='<h1>'+esc(T.errTitle)+'</h1><p>'+esc(T.errBody)+'</p><a class="btn secondary" href="https://apps.apple.com/app/id6783925898">'+esc(T.store)+'</a>';document.title=T.doc;}
+  else{
+    var title=KIND==="club"?T.clubTitle:T.refTitle, body=KIND==="club"?T.clubBody:T.refBody;
+    document.title=title+" · Levalio";
+    h='<h1>'+esc(title)+'</h1><p>'+esc(body)+'</p>'+(code?'<div class="code">'+esc(code)+'</div>':'')+
+      '<a class="btn primary" id="open" href="'+esc(deep)+'">'+esc(T.open)+'</a>'+
+      '<a class="btn secondary" href="https://apps.apple.com/app/id6783925898">'+esc(T.store)+'</a>'+
+      '<p class="hint">'+esc(T.hint)+'</p>';
+  }
+  h+='<footer><a href="/">levalio.app</a> · <a href="/legal/privacy/">'+esc(T.privacy)+'</a></footer>';
+  app.insertAdjacentHTML("beforeend",h);
+})();
+</script>
+</body></html>
